@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports odds dashboard</title>
+<style>body{margin:0;background:#0B1F17;color:#eef5ef;font:16px system-ui,sans-serif}main{max-width:720px;margin:auto;padding:24px 16px}
+table{width:100%;border-collapse:collapse;margin-bottom:12px}td,th{text-align:left;padding:8px 4px;border-top:1px solid #2b4a3b}
+#status,h3{color:#f4c542}a{color:#9fc3ae}</style></head><body><main><h1>Sports odds dashboard</h1><p id="status" role="status">Loading</p><div id="list"></div>
+<p><small>For information and development only. Not betting advice.</small></p>
+<p><a href="https://orbistats.com/api/odds-api.html">Powered by the Orbistats Odds API</a></p></main><script>
+const el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n};
+async function refresh(){const status=document.getElementById('status');try{
+const {events,demo,error}=await (await fetch('/api/odds')).json();
+status.textContent=error?`${error}. Prices below may be out of date.`:demo?'Demo mode: sample prices, not live odds.':events.length?'Live feed':'No markets available.';
+const list=document.getElementById('list');list.textContent='';
+for(const e of events){list.append(el('h2',e.title));for(const m of e.markets){const t=el('table');list.append(el('h3',m.name),t);
+const h=t.insertRow();for(const x of ['Selection','Price','Implied','Status'])h.append(el('th',x));
+for(const s of m.selections){const r=t.insertRow();for(const x of [s.line!=null?`${s.name} (${s.line})`:s.name,s.price?.toFixed(2)??'n/a',s.probability?(s.probability*100).toFixed(1)+'%':'n/a',s.status??''])r.insertCell().textContent=x}}}
+}catch{status.textContent='Cannot reach the local server.'}}
+refresh();setInterval(refresh,5000);
+</script></body></html>

@@ -1,0 +1,2 @@
+{"_note":"Synthetic prices and fictional teams","cursor":1,"messages":[{"id":1,"data":{"orbistatsId":"DEMO-1","sport":"football","homeParticipantName":"Northbridge FC","awayParticipantName":"Harbour United",
+"markets":[{"providerMarket":"Match result (demo)","selections":[{"name":"Home","price":1.91,"line":null},{"name":"Draw","price":"3.40","line":null},{"name":"Away","price":4.2,"line":null}]}]}}]}

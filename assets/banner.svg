@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" font-family="Arial,sans-serif"><rect width="1280" height="640" fill="#0B1F17"/>
+<g fill="#143326" stroke="#f4c542" stroke-width="5"><rect x="90" y="410" width="300" height="130" rx="14"/><rect x="430" y="410" width="300" height="130" rx="14"/><rect x="770" y="410" width="300" height="130" rx="14"/></g>
+<g fill="#eef5ef"><text x="90" y="180" font-size="72" font-weight="bold">Sports Odds Dashboard</text><text x="90" y="260" font-size="34" fill="#f4c542">Markets · Prices · Implied probability</text><text x="90" y="325" font-size="28">Orbistats developer examples</text></g></svg>
